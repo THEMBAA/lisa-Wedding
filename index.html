@@ -1,945 +1,208 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-  <title>Themba & Lisa — iLobola Lento</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Great+Vibes&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
-  <style>
-    /* ── RESET ── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { font-size: 16px; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Themba &amp; Lisa — iLobola Lento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,300;1,400&family=Great+Vibes&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --espresso:#2C1810;--cognac:#7A3B1E;--gold:#C9924A;--gold-light:#E2B87A;
+  --bg:#FAF3E8;--bg2:#E8D5B0;--card:#FFFDF8;--text:#3C2010;--head:#2C1810;--muted:#8C6A50;--accent:#7A3B1E;
+  --display:'Cormorant Garamond',Georgia,serif;--body:'EB Garamond',Georgia,serif;--script:'Great Vibes',cursive;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f120b;--bg2:#2e1c11;--card:#2a1910;--text:#ecdcc2;--head:#f3e3c6;--muted:#c9a888;--accent:#e2b87a}}
+:root[data-theme="dark"]{--bg:#1f120b;--bg2:#2e1c11;--card:#2a1910;--text:#ecdcc2;--head:#f3e3c6;--muted:#c9a888;--accent:#e2b87a}
+html{font-size:16px;scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden}
+body.closed{overflow:hidden}
+section,footer{position:relative;padding:clamp(3rem,8vw,5.5rem) clamp(1.2rem,5vw,3rem);text-align:center}
+.wrap{max-width:640px;margin:0 auto}
+.eyebrow{font-family:var(--display);font-style:italic;letter-spacing:.2em;font-size:clamp(11px,2.5vw,13px);color:var(--muted);margin-bottom:1.2rem}
+h2{font-family:var(--display);font-weight:300;font-size:clamp(24px,6vw,36px);color:var(--head);margin-bottom:.4rem}
+.script{font-family:var(--script);display:block;line-height:1.1}
+.dia{display:flex;align-items:center;gap:12px;margin:1.6rem auto;max-width:300px}
+.dia i{flex:1;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent)}
+.dia b{width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
 
-    /* ── TOKENS ── */
-    :root {
-      --espresso:  #2C1810;
-      --cognac:    #7A3B1E;
-      --gold:      #C9924A;
-      --gold-light:#E2B87A;
-      --sand:      #E8D5B0;
-      --ivory:     #FAF3E8;
-      --blush:     #C17B50;
-      --ink:       #1C0F08;
-      --muted:     #8C6A50;
-      --white:     #FFFDF8;
+/* seal */
+#seal{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;cursor:pointer;background:radial-gradient(ellipse at 30% 20%,#5C3317,transparent 60%),radial-gradient(ellipse at 75% 80%,#3E1F0A,transparent 60%),#C49A6C;touch-action:manipulation}
+#seal svg{width:clamp(120px,32vw,180px);filter:drop-shadow(0 8px 24px rgba(44,24,16,.5));animation:pulse 2.2s ease-in-out infinite}
+#seal p{font-family:var(--display);font-style:italic;color:#FAF3E8;letter-spacing:.08em;text-shadow:0 1px 4px rgba(44,24,16,.6);text-align:center}
+@keyframes pulse{50%{transform:scale(1.05)}}
+#seal.open{animation:up .85s cubic-bezier(.22,1,.36,1) forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-100%);opacity:0}}
+#inv{display:block}
 
-      --serif-display: 'Cormorant Garamond', Georgia, serif;
-      --serif-body:    'EB Garamond', Georgia, serif;
-      --script:        'Great Vibes', cursive;
-    }
+/* hero */
+.hero{background:var(--espresso);min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#FAF3E8}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 110px 70px at 75% 8%,rgba(122,59,30,.5),transparent),radial-gradient(ellipse 120px 65px at 20% 85%,rgba(122,59,30,.45),transparent),radial-gradient(ellipse 85px 50px at 90% 50%,rgba(90,42,16,.4),transparent)}
+.hero .wrap{position:relative}
+.hero .cord{font-family:var(--display);font-style:italic;font-weight:600;font-size:clamp(17px,4.5vw,26px);color:var(--gold-light);line-height:1.5;margin:1rem 0 1.4rem}
+.hero .cord em{font-style:normal;color:var(--gold)}
+.names{font-size:clamp(52px,14vw,88px)}
+.amp{font-size:clamp(34px,9vw,54px);color:var(--gold)}
+.hero-det{display:grid;gap:1rem;margin-top:.5rem}
+.lbl{font-family:var(--display);font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+.val{font-family:var(--display);font-style:italic;font-size:clamp(16px,4vw,20px);font-weight:300}
+.tag{margin-top:1.8rem;font-family:var(--display);font-style:italic;color:var(--gold-light);letter-spacing:.06em}
+@media(min-width:768px){.hero-det{grid-template-columns:repeat(3,1fr)}}
 
-    body {
-      background: var(--ivory);
-      color: var(--ink);
-      font-family: var(--serif-body);
-      overflow-x: hidden;
-      width: 100%;
-    }
+/* countdown */
+.count{background:var(--cognac);color:#FAF3E8;overflow:hidden}
+.count::before,.count::after{content:'♥';position:absolute;color:var(--gold-light);opacity:.25;font-size:2rem}
+.count::before{top:12%;left:8%;transform:rotate(-14deg)}.count::after{bottom:10%;right:8%;transform:rotate(12deg);font-size:2.6rem}
+.count .eyebrow{color:var(--gold-light)}
+.count h2{color:#FAF3E8}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2.5vw,16px);margin:1.8rem 0 1.4rem}
+.tile{background:rgba(44,24,16,.55);border:1px solid rgba(226,184,122,.55);border-radius:18px 18px 18px 4px;padding:clamp(.8rem,3vw,1.4rem) .2rem;box-shadow:0 6px 18px rgba(44,24,16,.3);position:relative}
+.tile:nth-child(even){border-radius:18px 18px 4px 18px}
+.tile::after{content:'';position:absolute;top:5px;left:50%;width:6px;height:6px;margin-left:-3px;background:var(--gold);transform:rotate(45deg)}
+.num{font-family:var(--display);font-weight:600;font-size:clamp(28px,9vw,52px);line-height:1.1;color:var(--gold-light);font-variant-numeric:tabular-nums;padding-top:.4rem}
+.unit{font-family:var(--display);font-size:clamp(9px,2.3vw,12px);letter-spacing:.2em;text-transform:uppercase;color:#E8D5B0}
+.sleeps{font-family:var(--script);font-size:clamp(28px,7vw,40px);color:var(--gold-light)}
+.when{font-family:var(--display);font-style:italic;color:#E8D5B0;margin-top:.4rem}
 
-    /* ════════════════════════════════
-       ENVELOPE / WAX SEAL SCREEN
-    ════════════════════════════════ */
-    #envelope-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-    }
+/* families + story */
+.fam{background:var(--bg2)}
+.split{display:flex;align-items:center;justify-content:center;gap:clamp(1rem,4vw,3rem);margin:1.2rem 0 1.6rem}
+.sur{font-family:var(--display);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:clamp(17px,4.6vw,28px);color:var(--head)}
+.house{font-family:var(--display);font-style:italic;color:var(--muted)}
+.split b{width:10px;height:10px;background:var(--gold);transform:rotate(45deg);flex-shrink:0}
+.invtxt{font-family:var(--display);font-size:clamp(14px,3.2vw,18px);line-height:1.8;color:var(--head)}
+.fam .script{font-size:clamp(36px,9vw,54px);color:var(--accent);margin:.6rem 0}
+.card{background:var(--card);border-left:3px solid var(--gold);padding:1.6rem 1.4rem;text-align:left;border-radius:2px 14px 14px 2px;box-shadow:0 4px 16px rgba(44,24,16,.08)}
+.card h3{font-family:var(--display);font-weight:500;color:var(--accent);font-size:clamp(16px,3.5vw,19px);margin-bottom:.6rem}
+.card p{line-height:1.85;font-size:clamp(15px,3.3vw,17px)}
+.quote{font-size:clamp(26px,6.5vw,38px);color:var(--gold);margin-top:1.8rem}
 
-    #envelope-screen::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 60px 40px at 15% 20%, #5C3317 0%, transparent 100%),
-        radial-gradient(ellipse 90px 60px at 70% 15%, #3E1F0A 0%, transparent 100%),
-        radial-gradient(ellipse 50px 70px at 85% 50%, #5C3317 0%, transparent 100%),
-        radial-gradient(ellipse 80px 45px at 30% 70%, #3E1F0A 0%, transparent 100%),
-        radial-gradient(ellipse 100px 55px at 60% 80%, #5C3317 0%, transparent 100%),
-        radial-gradient(ellipse 40px 35px at 10% 90%, #3E1F0A 0%, transparent 100%),
-        radial-gradient(ellipse 70px 40px at 50% 45%, #4A2610 0%, transparent 100%),
-        radial-gradient(ellipse 55px 30px at 90% 30%, #5C3317 0%, transparent 100%),
-        radial-gradient(ellipse 45px 60px at 20% 50%, #3E1F0A 0%, transparent 100%);
-      background-color: #C49A6C;
-      filter: blur(1px);
-    }
+/* venue */
+.venue{background:var(--espresso);color:#FAF3E8}
+.venue h2{color:#FAF3E8;letter-spacing:.1em;text-transform:uppercase}
+.addr{font-family:var(--display);font-style:italic;color:#E8D5B0;line-height:1.7;margin:.6rem 0 1.6rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(201,146,74,.25);border:1px solid rgba(201,146,74,.25);margin-bottom:1.8rem}
+.grid2>div{background:rgba(44,24,16,.85);padding:1rem .6rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:52px;padding:.9rem 2.2rem;background:var(--gold);color:var(--espresso);font-family:var(--display);font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:13px;text-decoration:none;border:0;cursor:pointer;border-radius:999px;transition:transform .25s,background .25s;touch-action:manipulation}
+.btn:hover{background:var(--gold-light);transform:translateY(-2px)}
+.btn.dark{background:var(--espresso);color:var(--gold-light);border:1px solid var(--cognac)}
+.btn.dark:hover{background:var(--cognac)}
 
-    .envelope-body { position: absolute; inset: 0; pointer-events: none; }
-    .envelope-body svg { width: 100%; height: 100%; }
+/* gifts */
+.gifts{background:var(--bg)}
+.gifts .sub{font-family:var(--display);font-style:italic;color:var(--muted);line-height:1.7;margin:.4rem auto 2rem;max-width:460px}
+.gg{display:grid;gap:14px;grid-template-columns:1fr 1fr;text-align:center}
+.gift{background:var(--card);border:1.5px dashed var(--gold);border-radius:20px;padding:1.5rem .8rem 1.2rem;position:relative;box-shadow:0 4px 14px rgba(44,24,16,.07);transition:transform .3s}
+.gift:hover{transform:translateY(-4px) rotate(-.6deg)}
+.gift svg{width:44px;height:44px;margin-bottom:.5rem}
+.gift h3{font-family:var(--display);font-weight:600;font-size:clamp(16px,3.8vw,19px);color:var(--head)}
+.gift p{font-family:var(--display);font-style:italic;font-size:14px;color:var(--muted);margin-top:.2rem}
+.hm{grid-column:1/-1;background:linear-gradient(135deg,var(--cognac),var(--espresso));color:#FAF3E8;border:1.5px solid var(--gold-light);padding:1.8rem 1.2rem}
+.hm h3{color:var(--gold-light);font-size:clamp(19px,4.5vw,24px)}
+.hm p{color:#E8D5B0}
+.bank{display:inline-grid;grid-template-columns:auto auto;gap:.3rem 1.2rem;text-align:left;margin:1.1rem 0;font-family:var(--display);font-size:clamp(15px,3.6vw,18px)}
+.bank span{color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:11px;align-self:center}
+.bank b{font-weight:500;overflow-wrap:anywhere}
+.msg{min-height:1.4em;margin-top:.6rem;font-family:var(--display);font-style:italic;color:var(--gold-light)}
+@media(max-width:420px){.gg{grid-template-columns:1fr}}
 
-    .seal-container {
-      position: relative; z-index: 2;
-      display: flex; flex-direction: column;
-      align-items: center; gap: clamp(0.6rem, 2vw, 1.1rem);
-    }
+/* programme, dress, rsvp, footer */
+.prog{background:var(--bg2)}
+.pl{list-style:none;border-top:1px solid var(--gold);margin-top:1.6rem}
+.pl li{display:flex;gap:1.2rem;align-items:baseline;text-align:left;padding:1rem 0;border-bottom:1px solid rgba(201,146,74,.35);font-family:var(--display);font-size:clamp(15px,3.4vw,18px);color:var(--head)}
+.pl em{color:var(--gold);min-width:56px;letter-spacing:.06em}
+.dress{background:var(--cognac);color:#FAF3E8}
+.dress h2{color:#FAF3E8;letter-spacing:.06em}
+.dress .eyebrow{color:var(--gold-light)}
+.sw{display:flex;justify-content:center;gap:12px;margin-top:1.4rem;flex-wrap:wrap}
+.sw i{width:48px;height:48px;border-radius:50%;border:2px solid rgba(250,243,232,.35)}
+.rsvp .script{font-size:clamp(44px,11vw,62px);color:var(--accent)}
+.rsvp p{font-family:var(--display);font-style:italic;color:var(--muted);line-height:1.7;margin-bottom:1.2rem}
+footer{background:var(--espresso);color:#E8D5B0}
+footer .script{font-size:clamp(34px,8vw,50px);color:var(--gold)}
+footer p{font-family:var(--display);font-style:italic;letter-spacing:.08em;margin-top:.5rem}
 
-    .dancers-wrap {
-      display: flex; align-items: flex-end; justify-content: center;
-      gap: clamp(8px, 4vw, 28px); margin-bottom: 0.2rem;
-    }
-    .env-dancer { transform-origin: 50% 100%; filter: drop-shadow(0 4px 12px rgba(44,24,16,0.4)); }
-    .env-dancer--groom { animation: groomDance 0.7s ease-in-out infinite alternate; }
-    .env-dancer--bride { animation: brideDance 0.7s ease-in-out infinite alternate 0.18s; }
-    @keyframes groomDance {
-      0%   { transform: rotate(-14deg) translateY(0px); }
-      30%  { transform: rotate(2deg)   translateY(-6px); }
-      60%  { transform: rotate(10deg)  translateY(-2px); }
-      100% { transform: rotate(-6deg)  translateY(-8px); }
-    }
-    @keyframes brideDance {
-      0%   { transform: rotate(12deg)  translateY(-4px); }
-      30%  { transform: rotate(-4deg)  translateY(-8px); }
-      60%  { transform: rotate(-12deg) translateY(-2px); }
-      100% { transform: rotate(6deg)   translateY(-6px); }
-    }
-
-    .tap-prompt { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
-    .tap-hand { animation: tapBounce 1.1s ease-in-out infinite; filter: drop-shadow(0 2px 6px rgba(44,24,16,0.35)); }
-    @keyframes tapBounce {
-      0%, 100% { transform: translateY(0px) scale(1);    opacity: 0.85; }
-      40%       { transform: translateY(-7px) scale(1.08); opacity: 1;    }
-      70%       { transform: translateY(2px)  scale(0.96); opacity: 0.9;  }
-    }
-
-    .wax-seal {
-      width: clamp(120px, 30vw, 180px); height: clamp(120px, 30vw, 180px);
-      animation: sealPulse 2.2s ease-in-out infinite;
-      filter: drop-shadow(0 8px 24px rgba(44,24,16,0.5));
-      transition: transform 0.2s ease;
-    }
-    .wax-seal:active { transform: scale(0.94); }
-    @keyframes sealPulse {
-      0%, 100% { filter: drop-shadow(0 8px 24px rgba(44,24,16,0.5)); }
-      50%       { filter: drop-shadow(0 12px 36px rgba(201,146,74,0.6)); }
-    }
-
-    .seal-label {
-      font-family: var(--serif-display); font-style: italic;
-      font-size: clamp(13px, 3.5vw, 17px); color: var(--ivory);
-      letter-spacing: 0.08em; text-shadow: 0 1px 4px rgba(44,24,16,0.6);
-      text-align: center; animation: breathe 2.2s ease-in-out infinite;
-    }
-    @keyframes breathe { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
-
-    .envelope-screen--opening { animation: envelopeOpen 1.1s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
-    @keyframes envelopeOpen {
-      0%   { transform: translateY(0); opacity: 1; }
-      60%  { transform: translateY(-8px); opacity: 1; }
-      100% { transform: translateY(-105vh); opacity: 0; }
-    }
-
-    /* ════════════════════════════════
-       MAIN INVITATION
-    ════════════════════════════════ */
-    #invitation { display: none; opacity: 0; transition: opacity 0.7s ease 0.3s; }
-    #invitation.visible { display: block; opacity: 1; }
-
-    .inv-nav {
-      position: sticky; top: 0; z-index: 100;
-      background: var(--espresso); padding: 0.6rem 1.5rem;
-      display: flex; justify-content: center;
-    }
-    .inv-nav-name { font-family: var(--script); font-size: clamp(20px, 5vw, 26px); color: var(--gold-light); letter-spacing: 0.02em; }
-
-    .section { width: 100%; max-width: 680px; margin: 0 auto; padding: clamp(2.5rem, 7vw, 5rem) clamp(1.2rem, 5vw, 3rem); }
-
-    /* ════════════════════════════════
-       HERO SECTION
-    ════════════════════════════════ */
-    .hero {
-      min-height: 100svh; display: flex; align-items: center; justify-content: center;
-      position: relative; overflow: hidden; background: var(--espresso);
-    }
-    .hero::before {
-      content: ''; position: absolute; inset: 0;
-      background:
-        radial-gradient(ellipse 80px 55px at 8%  12%, rgba(122,59,30,0.55) 0%, transparent 100%),
-        radial-gradient(ellipse 110px 70px at 75% 8%,  rgba(60,28,10,0.5)  0%, transparent 100%),
-        radial-gradient(ellipse 65px 85px at 92% 45%, rgba(122,59,30,0.5)  0%, transparent 100%),
-        radial-gradient(ellipse 95px 55px at 25% 72%, rgba(60,28,10,0.5)   0%, transparent 100%),
-        radial-gradient(ellipse 120px 65px at 65% 85%, rgba(122,59,30,0.5) 0%, transparent 100%),
-        radial-gradient(ellipse 50px 40px at 12% 95%, rgba(60,28,10,0.45)  0%, transparent 100%),
-        radial-gradient(ellipse 85px 50px at 48% 48%, rgba(90,42,16,0.4)   0%, transparent 100%);
-      opacity: 0.7; pointer-events: none;
-    }
-    .hero::after {
-      content: ''; position: absolute;
-      top: 0; right: clamp(40px,12vw,120px); width: 1px; height: 100%;
-      background: linear-gradient(to bottom, transparent, var(--gold) 30%, var(--gold) 70%, transparent);
-      opacity: 0.3; pointer-events: none;
-    }
-    .hero-inner {
-      position: relative; z-index: 2; text-align: center;
-      padding: clamp(2rem, 6vw, 4rem) clamp(1.2rem, 5vw, 3rem);
-      width: 100%; max-width: 560px; margin: 0 auto;
-    }
-    .hero-eyebrow {
-      font-family: var(--serif-display); font-style: italic;
-      font-size: clamp(11px, 2.5vw, 14px); letter-spacing: 0.22em;
-      color: var(--gold-light); margin-bottom: clamp(1.2rem, 4vw, 2rem); opacity: 0.9;
-    }
-
-    /* ── NEW: Cordially invited text ── */
-    .hero-cordially {
-      font-family: var(--serif-display);
-      font-size: clamp(18px, 4.5vw, 30px);
-      font-weight: 600;
-      font-style: italic;
-      color: var(--gold-light);
-      letter-spacing: 0.06em;
-      line-height: 1.5;
-      margin-bottom: clamp(1.2rem, 3vw, 2rem);
-      text-shadow: 0 2px 10px rgba(44,24,16,0.5);
-    }
-    .hero-cordially em {
-      font-style: normal;
-      color: var(--gold);
-      font-weight: 600;
-    }
-
-    .hero-names { font-family: var(--script); font-size: clamp(52px, 14vw, 88px); color: var(--ivory); line-height: 0.95; display: block; text-shadow: 0 2px 12px rgba(44,24,16,0.4); }
-    .hero-ampersand { font-family: var(--script); font-size: clamp(36px, 9vw, 56px); color: var(--gold); display: block; line-height: 1.1; margin: 0.1rem 0; }
-    .hero-divider { display: flex; align-items: center; gap: 12px; margin: clamp(1.5rem, 4vw, 2.5rem) 0; }
-    .hero-divider-line { flex: 1; height: 0.5px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
-    .hero-divider-diamond { width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); flex-shrink: 0; }
-    .hero-details { display: flex; flex-direction: column; gap: clamp(0.6rem, 2vw, 1rem); }
-    .hero-detail-label { font-family: var(--serif-display); font-size: clamp(9px, 2vw, 11px); letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.15rem; }
-    .hero-detail-value { font-family: var(--serif-display); font-size: clamp(15px, 3.8vw, 20px); color: var(--ivory); font-weight: 300; font-style: italic; line-height: 1.4; }
-    .hero-tagline { margin-top: clamp(1.5rem, 4vw, 2.5rem); font-family: var(--serif-display); font-style: italic; font-size: clamp(13px, 3vw, 16px); color: var(--gold-light); letter-spacing: 0.06em; line-height: 1.7; }
-    .hero-tagline span { display: block; font-size: clamp(10px, 2.2vw, 12px); letter-spacing: 0.18em; color: var(--sand); margin-top: 0.3rem; font-style: normal; }
-
-    /* ════════════════════════════════
-       FAMILIES SECTION
-    ════════════════════════════════ */
-    .families-section { background: var(--sand); padding: clamp(3rem, 8vw, 6rem) clamp(1.2rem, 5vw, 3rem); }
-    .families-inner { max-width: 640px; margin: 0 auto; text-align: center; }
-    .section-eyebrow { font-family: var(--serif-display); font-style: italic; font-size: clamp(11px, 2.5vw, 13px); letter-spacing: 0.2em; color: var(--muted); margin-bottom: clamp(1.8rem, 4vw, 3rem); }
-    .families-split { display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 4vw, 3rem); margin-bottom: clamp(2rem, 5vw, 3.5rem); }
-    .family-block { text-align: center; flex: 1; }
-    .family-surname { font-family: var(--serif-display); font-size: clamp(18px, 5vw, 30px); font-weight: 600; letter-spacing: 0.12em; color: var(--espresso); text-transform: uppercase; }
-    .family-house { font-family: var(--serif-display); font-style: italic; font-size: clamp(12px, 2.8vw, 15px); color: var(--muted); margin-top: 0.3rem; }
-    .families-diamond { width: 10px; height: 10px; background: var(--gold); transform: rotate(45deg); flex-shrink: 0; }
-    .families-invite-text { font-family: var(--serif-display); font-size: clamp(13px, 3vw, 17px); color: var(--espresso); line-height: 1.8; font-weight: 300; }
-    .families-names-script { font-family: var(--script); font-size: clamp(34px, 9vw, 54px); color: var(--cognac); display: block; margin: 0.6rem 0; }
-    .families-event-detail { font-family: var(--serif-display); font-size: clamp(12px, 2.8vw, 15px); color: var(--muted); letter-spacing: 0.1em; margin-top: clamp(1rem, 2.5vw, 1.5rem); font-style: italic; }
-
-    /* ════════════════════════════════
-       STORY SECTION
-    ════════════════════════════════ */
-    .story-section { background: var(--ivory); padding: clamp(3rem, 8vw, 6rem) clamp(1.2rem, 5vw, 3rem); }
-    .story-inner { max-width: 600px; margin: 0 auto; }
-    .story-heading { font-family: var(--serif-display); font-size: clamp(22px, 5.5vw, 34px); font-weight: 300; color: var(--espresso); margin-bottom: 0.3rem; text-align: center; }
-    .story-sub { font-family: var(--serif-display); font-style: italic; font-size: clamp(12px, 2.8vw, 15px); color: var(--muted); text-align: center; margin-bottom: clamp(2rem, 5vw, 3rem); letter-spacing: 0.06em; }
-    .story-card { background: var(--white); border-left: 2.5px solid var(--gold); padding: clamp(1.4rem, 4vw, 2.2rem) clamp(1.4rem, 4vw, 2rem); margin-bottom: clamp(1.2rem, 3.5vw, 2rem); position: relative; }
-    .story-card-label { font-family: var(--serif-display); font-size: clamp(14px, 3.2vw, 18px); font-weight: 500; color: var(--cognac); margin-bottom: 0.15rem; }
-    .story-card-sub { font-family: var(--serif-display); font-style: italic; font-size: clamp(11px, 2.5vw, 13px); color: var(--gold); margin-bottom: clamp(0.8rem, 2vw, 1.1rem); display: block; }
-    .story-text { font-size: clamp(14.5px, 3.2vw, 16.5px); line-height: 1.85; color: #3C2010; font-family: var(--serif-body); }
-    .story-quote { font-family: var(--script); font-size: clamp(28px, 7vw, 40px); color: var(--gold); text-align: center; margin: clamp(1.5rem, 4vw, 2.5rem) 0 clamp(0.5rem, 2vw, 1rem); display: block; line-height: 1.2; }
-
-    /* ════════════════════════════════
-       VENUE SECTION
-    ════════════════════════════════ */
-    .venue-section { background: var(--espresso); padding: clamp(3rem, 8vw, 6rem) clamp(1.2rem, 5vw, 3rem); }
-    .venue-inner { max-width: 640px; margin: 0 auto; text-align: center; }
-    .venue-photo { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; margin-bottom: clamp(1.8rem, 4vw, 2.8rem); border: 1px solid rgba(201,146,74,0.3); background: linear-gradient(135deg, #4A2610 0%, #7A3B1E 25%, #C9924A 50%, #7A3B1E 75%, #2C1810 100%); }
-    .venue-eyebrow { font-family: var(--serif-display); font-style: italic; font-size: clamp(10px, 2.2vw, 12px); letter-spacing: 0.25em; color: var(--gold); margin-bottom: 0.5rem; }
-    .venue-name { font-family: var(--serif-display); font-size: clamp(26px, 7vw, 44px); font-weight: 300; color: var(--ivory); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.6rem; }
-    .venue-address { font-family: var(--serif-display); font-style: italic; font-size: clamp(13px, 3vw, 16px); color: var(--sand); line-height: 1.6; margin-bottom: clamp(1.5rem, 4vw, 2.5rem); letter-spacing: 0.04em; }
-    .venue-details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(201,146,74,0.2); margin-bottom: clamp(1.8rem, 4vw, 2.8rem); border: 1px solid rgba(201,146,74,0.2); }
-    .venue-detail-cell { background: rgba(44,24,16,0.8); padding: clamp(0.9rem, 2.5vw, 1.3rem) clamp(0.8rem, 2.5vw, 1.2rem); text-align: center; }
-    .venue-detail-label { font-size: clamp(8px, 1.8vw, 10px); letter-spacing: 0.22em; color: var(--gold); text-transform: uppercase; font-family: var(--serif-display); margin-bottom: 0.3rem; }
-    .venue-detail-value { font-family: var(--serif-display); font-size: clamp(14px, 3.5vw, 18px); color: var(--ivory); font-style: italic; font-weight: 300; }
-    .map-btn { display: inline-flex; align-items: center; gap: 0.6rem; padding: clamp(0.8rem, 2.5vw, 1rem) clamp(2rem, 6vw, 3rem); background: var(--gold); border: none; color: var(--espresso); font-family: var(--serif-display); font-size: clamp(12px, 2.8vw, 14px); letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; cursor: pointer; font-weight: 600; transition: background 0.25s; min-height: 48px; }
-    .map-btn:hover { background: var(--gold-light); }
-    .map-btn:active { background: var(--gold-light); }
-
-    /* ════════════════════════════════
-       PROGRAMME SECTION
-    ════════════════════════════════ */
-    .prog-section { background: var(--sand); padding: clamp(3rem, 8vw, 6rem) clamp(1.2rem, 5vw, 3rem); }
-    .prog-inner { max-width: 560px; margin: 0 auto; text-align: center; }
-    .prog-heading { font-family: var(--serif-display); font-size: clamp(22px, 5.5vw, 34px); font-weight: 300; color: var(--espresso); margin-bottom: clamp(2rem, 5vw, 3rem); }
-    .prog-list { list-style: none; border-top: 0.5px solid var(--gold); }
-    .prog-item { display: flex; align-items: baseline; gap: clamp(0.8rem, 3vw, 1.5rem); padding: clamp(0.8rem, 2.5vw, 1.1rem) 0; border-bottom: 0.5px solid rgba(201,146,74,0.3); text-align: left; }
-    .prog-time { font-family: var(--serif-display); font-size: clamp(12px, 2.8vw, 14px); color: var(--gold); letter-spacing: 0.08em; min-width: clamp(52px, 14vw, 70px); flex-shrink: 0; font-style: italic; }
-    .prog-event { font-family: var(--serif-display); font-size: clamp(14px, 3.2vw, 17px); color: var(--espresso); line-height: 1.4; }
-    .prog-event-sub { display: block; font-size: clamp(11px, 2.5vw, 13px); font-style: italic; color: var(--muted); margin-top: 0.15rem; }
-
-    /* ════════════════════════════════
-       DRESS CODE SECTION
-    ════════════════════════════════ */
-    .dress-section { background: var(--cognac); padding: clamp(2.5rem, 6vw, 4rem) clamp(1.2rem, 5vw, 3rem); text-align: center; }
-    .dress-eyebrow { font-family: var(--serif-display); font-style: italic; font-size: clamp(10px, 2.2vw, 12px); letter-spacing: 0.25em; color: var(--gold-light); margin-bottom: 0.6rem; }
-    .dress-theme { font-family: var(--serif-display); font-size: clamp(24px, 6vw, 38px); font-weight: 300; color: var(--ivory); letter-spacing: 0.08em; margin-bottom: 0.5rem; }
-    .dress-sub { font-family: var(--serif-display); font-style: italic; font-size: clamp(13px, 3vw, 16px); color: var(--sand); line-height: 1.7; }
-    .dress-swatches { display: flex; justify-content: center; gap: clamp(0.5rem, 2vw, 1rem); margin-top: clamp(1.2rem, 3vw, 2rem); flex-wrap: wrap; }
-    .swatch { width: clamp(40px, 10vw, 56px); height: clamp(40px, 10vw, 56px); border-radius: 50%; border: 2px solid rgba(250,243,232,0.3); flex-shrink: 0; }
-
-    /* ════════════════════════════════
-       RSVP SECTION
-    ════════════════════════════════ */
-    .rsvp-section { background: var(--ivory); padding: clamp(3rem, 8vw, 6rem) clamp(1.2rem, 5vw, 3rem); }
-    .rsvp-inner { max-width: 560px; margin: 0 auto; text-align: center; }
-    .rsvp-script { font-family: var(--script); font-size: clamp(40px, 10vw, 62px); color: var(--cognac); display: block; margin-bottom: 0.3rem; line-height: 1.1; }
-    .rsvp-sub { font-family: var(--serif-display); font-style: italic; font-size: clamp(13px, 3vw, 16px); color: var(--muted); margin-bottom: clamp(1.8rem, 5vw, 3rem); line-height: 1.7; }
-    .rsvp-deadline { font-family: var(--serif-display); font-size: clamp(12px, 2.8vw, 14px); color: var(--espresso); letter-spacing: 0.08em; margin-bottom: clamp(1.5rem, 4vw, 2.5rem); font-style: italic; }
-    .rsvp-btn-main { display: inline-block; padding: clamp(0.9rem, 3vw, 1.1rem) clamp(2.5rem, 8vw, 4rem); background: var(--espresso); color: var(--gold-light); font-family: var(--serif-display); font-size: clamp(12px, 3vw, 15px); letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background 0.25s; border: 1px solid var(--cognac); min-height: 52px; display: inline-flex; align-items: center; justify-content: center; font-weight: 500; }
-    .rsvp-btn-main:hover  { background: var(--cognac); }
-    .rsvp-btn-main:active { background: var(--cognac); }
-
-    /* ════════════════════════════════
-       FOOTER
-    ════════════════════════════════ */
-    .footer { background: var(--espresso); padding: clamp(2rem, 5vw, 3.5rem) clamp(1.2rem, 5vw, 3rem); text-align: center; }
-    .footer-names { font-family: var(--script); font-size: clamp(32px, 8vw, 50px); color: var(--gold); display: block; margin-bottom: 0.8rem; }
-    .footer-date { font-family: var(--serif-display); font-style: italic; font-size: clamp(13px, 3vw, 16px); color: var(--sand); margin-bottom: clamp(1rem, 3vw, 1.8rem); letter-spacing: 0.08em; }
-    .footer-divider { width: clamp(60px, 20vw, 100px); height: 0.5px; background: var(--gold); margin: 0 auto clamp(1rem, 3vw, 1.5rem); opacity: 0.4; }
-    .footer-zulu { font-family: var(--serif-display); font-style: italic; font-size: clamp(13px, 3vw, 16px); color: var(--gold-light); letter-spacing: 0.08em; margin-bottom: 0.4rem; }
-    .footer-translation { font-family: var(--serif-display); font-style: italic; font-size: clamp(11px, 2.5vw, 13px); color: rgba(232,213,176,0.5); letter-spacing: 0.1em; }
-    .section-title { font-family: var(--serif-display); font-size: clamp(22px, 5.5vw, 34px); font-weight: 300; text-align: center; margin-bottom: 0.3rem; }
-    .section-title--light { color: var(--ivory); }
-    .section-title--dark  { color: var(--espresso); }
-
-    /* ── TABLET ── */
-    @media (min-width: 768px) {
-      .hero-details { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; }
-      .families-invite-text { max-width: 480px; margin-left: auto; margin-right: auto; }
-    }
-    /* ── DESKTOP ── */
-    @media (min-width: 1024px) {
-      .story-section .story-inner { max-width: 660px; }
-    }
-    /* ── VERY SMALL ── */
-    @media (max-width: 360px) {
-      .families-split { flex-direction: column; gap: 0.8rem; }
-      .families-diamond { display: none; }
-      .venue-details-grid { grid-template-columns: 1fr; }
-    }
-
-    /* ════════════════════════════════
-       ZULU DECORATIONS — COLOURED
-       Hidden on mobile, shown 768px+
-       so they never overlap content
-    ════════════════════════════════ */
-    .zd {
-      pointer-events: none;
-      position: absolute;
-      display: block; /* visible on ALL screen sizes */
-    }
-    .zd svg { display: block; }
-
-    /* Mobile: shrink decorations and push to the very edge */
-    @media (max-width: 767px) {
-      .zd svg {
-        width: 44px !important;
-        height: auto !important;
-        opacity: 0.75;
-      }
-      .zd-l { left: 2px; }
-      .zd-r { right: 2px; }
-      /* vertically centred ones stay centred */
-      .zd-mid      { top: 50%; transform: translateY(-50%); }
-      .zd-mid-flipx { top: 50%; transform: translateY(-50%) scaleX(-1); }
-      .zd-lean-l   { top: 38%; transform: translateY(-50%) rotate(6deg); }
-      .zd-lean-r   { top: 62%; transform: translateY(-50%) rotate(-6deg); }
-      .zd-cross-l  { top: 25%; transform: translateY(-50%) rotate(15deg); }
-      .zd-cross-r  { top: 25%; transform: translateY(-50%) rotate(-15deg); }
-      .zd-bot      { bottom: 2%; }
-    }
-
-    /* sections need position:relative for absolute children */
-    .hero            { position: relative; overflow: hidden; }
-    .families-section { position: relative; overflow: hidden; }
-    .story-section   { position: relative; overflow: hidden; }
-    .venue-section   { position: relative; overflow: hidden; }
-    .prog-section    { position: relative; overflow: hidden; }
-    .dress-section   { position: relative; overflow: hidden; }
-    .rsvp-section    { position: relative; overflow: hidden; }
-
-    /* On mobile, clip to the section but allow decorations to sit at edges */
-    @media (max-width: 767px) {
-      .hero, .families-section, .story-section,
-      .venue-section, .prog-section, .dress-section, .rsvp-section {
-        overflow: hidden;
-      }
-    }
-
-    /* reusable position helpers */
-    .zd-l   { left:  clamp(4px, 2vw, 28px); }
-    .zd-r   { right: clamp(4px, 2vw, 28px); }
-    .zd-mid { top: 50%; transform: translateY(-50%); }
-    .zd-mid-flipx { top: 50%; transform: translateY(-50%) scaleX(-1); }
-    .zd-lean-l    { top: 42%; transform: translateY(-50%) rotate(10deg); }
-    .zd-lean-r    { top: 58%; transform: translateY(-50%) rotate(-10deg); }
-    .zd-cross-l   { top: 28%; transform: translateY(-50%) rotate(22deg); }
-    .zd-cross-r   { top: 28%; transform: translateY(-50%) rotate(-22deg); }
-    .zd-bot       { bottom: 5%; }
-
-    /* ── REDUCED MOTION ── */
-    @media (prefers-reduced-motion: reduce) {
-      .wax-seal { animation: none; }
-      .seal-label { animation: none; opacity: 1; }
-      .envelope-screen--opening { animation: none; opacity: 0; }
-    }
-
-    /* Embedded vector artwork: no asset paths or icon-font dependencies. */
-    .env-dancer { width: 54px; height: 96px; overflow: visible; }
-    .env-dancer--groom { animation-duration: 1.25s; }
-    .env-dancer--bride { animation-duration: 1.25s; }
-    .zd svg { overflow: visible; }
-    a:focus-visible, #envelope-screen:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
-    @media (prefers-reduced-motion: reduce) {
-      .env-dancer, .tap-hand { animation: none !important; }
-      html { scroll-behavior: auto; }
-    }
-
-    /* Motion stays within the original icon anchors and dimensions. */
-    .env-dancer { filter: drop-shadow(0 3px 3px rgba(44,24,16,.24)); }
-    .env-dancer--groom { animation: groomStep 1.7s ease-in-out infinite; }
-    .env-dancer--bride { animation: brideStep 1.7s ease-in-out infinite; animation-delay: -.35s; }
-    @keyframes groomStep { 0%,100% { transform: translateY(0) rotate(-3deg); } 35% { transform: translateY(-3px) rotate(2deg); } 70% { transform: translateY(-1px) rotate(-1deg); } }
-    @keyframes brideStep { 0%,100% { transform: translateY(-1px) rotate(2deg); } 35% { transform: translateY(0) rotate(-2deg); } 70% { transform: translateY(-3px) rotate(1deg); } }
-    .dance-arm { transform-box: fill-box; transform-origin: 50% 90%; animation: armRhythm 1.7s ease-in-out infinite; }
-    @keyframes armRhythm { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
-    #envelope-screen { touch-action: manipulation; min-height: 100svh; }
-    body.invitation-closed { overflow: hidden; }
-    .seal-container { padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); }
-    .envelope-screen--opening { pointer-events: none; animation: invitationUnseal .85s cubic-bezier(.22,1,.36,1) forwards; }
-    @keyframes invitationUnseal { 0% { opacity:1; transform: translateY(0); } 25% { opacity:1; transform: translateY(-2%); } 100% { opacity:0; transform: translateY(-100%); } }
-    #invitation { transition: opacity .65s ease; }
-    .inv-nav { padding-top: max(.6rem, env(safe-area-inset-top)); }
-    .hero-inner, .families-inner, .story-inner, .venue-inner, .prog-inner, .rsvp-inner { position: relative; z-index: 1; }
-    .reveal-pending { opacity:0; translate:0 18px; }
-    .reveal-ready { opacity:1; translate:0 0; transition: opacity .7s ease, translate .7s cubic-bezier(.22,1,.36,1); }
-    .map-btn, .rsvp-btn-main { touch-action: manipulation; max-width:100%; transition: background .25s ease, transform .25s ease, box-shadow .25s ease; }
-    .map-btn:active, .rsvp-btn-main:active { transform: scale(.98); }
-    @media (hover:hover) and (pointer:fine) {
-      .map-btn:hover, .rsvp-btn-main:hover { transform: translateY(-2px); box-shadow:0 5px 18px rgba(44,24,16,.15); }
-    }
-    @media (max-width:767px) {
-      .hero-inner, .families-inner, .story-inner, .venue-inner, .prog-inner, .rsvp-inner { width:100%; min-width:0; }
-      .families-section, .story-section, .venue-section, .prog-section, .dress-section, .rsvp-section { padding-left:56px; padding-right:56px; }
-      .hero-inner { padding-left:56px; padding-right:56px; }
-      .family-block, .prog-event, .venue-detail-cell { min-width:0; overflow-wrap:anywhere; }
-      .families-split { gap:12px; }
-      .family-surname { font-size:clamp(16px,4.5vw,25px); letter-spacing:.07em; }
-      .story-card { padding:20px 16px; }
-      .venue-details-grid { grid-template-columns:1fr; }
-      .prog-item { gap:10px; }
-      .prog-time { min-width:50px; }
-      .map-btn, .rsvp-btn-main { padding-left:18px; padding-right:18px; min-height:52px; }
-      .hero-detail-label, .venue-detail-label { font-size:11px; }
-    }
-    @media (max-width:360px) {
-      .families-split { flex-direction:column; }
-      .hero-inner { padding-top:24px; padding-bottom:24px; }
-      .hero-names { font-size:clamp(42px,13vw,54px); }
-    }
-    @media (max-height:550px) and (orientation:landscape) {
-      .seal-container { gap:6px; }
-      .dancers-wrap { margin:0; }
-      .wax-seal { width:110px; height:110px; }
-      .tap-hint { margin-top:4px; }
-    }
-    @media (prefers-reduced-motion:reduce) {
-      *, *::before, *::after { animation:none !important; transition:none !important; }
-      .reveal-pending, .reveal-ready { opacity:1; translate:none; }
-      .envelope-screen--opening { opacity:0; }
-    }
-    body.page-paused .env-dancer, body.page-paused .dance-arm, body.page-paused .wax-seal, body.page-paused .seal-label, body.page-paused .tap-hand { animation-play-state:paused; }
-
-    /* A coordinated entrance with small, viewport-limited decorative motion. */
-    #invitation.visible .hero-inner > * { animation: heroArrival .85s cubic-bezier(.22,1,.36,1) both; }
-    #invitation.visible .hero-inner > :nth-child(2) { animation-delay:.06s; }
-    #invitation.visible .hero-inner > :nth-child(3) { animation-delay:.12s; }
-    #invitation.visible .hero-inner > :nth-child(4) { animation-delay:.18s; }
-    #invitation.visible .hero-inner > :nth-child(n+5) { animation-delay:.24s; }
-    @keyframes heroArrival { from { opacity:0; translate:0 12px; } to { opacity:1; translate:0 0; } }
-    .reveal-ready { transition-duration:.6s; }
-    .prog-item.reveal-ready:nth-child(2) { transition-delay:.045s; }
-    .prog-item.reveal-ready:nth-child(3) { transition-delay:.09s; }
-    .prog-item.reveal-ready:nth-child(4) { transition-delay:.135s; }
-    .dress-theme.reveal-ready { transition-delay:.06s; }
-    .dress-sub.reveal-ready { transition-delay:.12s; }
-    .dress-swatches.reveal-ready { transition-delay:.18s; }
-    .dress-swatches.reveal-ready .swatch { animation: swatchArrival .5s cubic-bezier(.22,1,.36,1) both; }
-    .dress-swatches.reveal-ready .swatch:nth-child(2) { animation-delay:.04s; }
-    .dress-swatches.reveal-ready .swatch:nth-child(3) { animation-delay:.08s; }
-    .dress-swatches.reveal-ready .swatch:nth-child(4) { animation-delay:.12s; }
-    .dress-swatches.reveal-ready .swatch:nth-child(5) { animation-delay:.16s; }
-    @keyframes swatchArrival { from { opacity:0; transform:scale(.88); } to { opacity:1; transform:scale(1); } }
-    .motion-enabled .zd svg { animation: ornamentDrift 6s ease-in-out infinite; animation-play-state:paused; }
-    .motion-enabled .zd-r svg { animation-delay:-3s; }
-    .motion-enabled.motion-active .zd svg { animation-play-state:running; }
-    @keyframes ornamentDrift { 0%,100% { translate:0 0; } 50% { translate:0 -2px; } }
-    body.page-paused .zd svg { animation-play-state:paused !important; }
-    @media (max-width:767px) {
-      .prog-section { padding-left:clamp(24px,6vw,40px); }
-      .dress-section { padding-left:clamp(24px,6vw,40px); padding-right:clamp(24px,6vw,40px); }
-      .dress-section { padding-bottom:72px; }
-    }
-    @media (prefers-reduced-motion:reduce) {
-      #invitation.visible .hero-inner > *, .dress-swatches .swatch, .motion-enabled .zd svg { animation:none !important; }
-      .reveal-ready { transition:none !important; }
-    }
-  </style>
-  <noscript><style>#envelope-screen { display:none !important; } #invitation { display:block !important; opacity:1 !important; }</style></noscript>
+.pend{opacity:0;translate:0 18px}.rdy{opacity:1;translate:0 0;transition:opacity .7s ease,translate .7s cubic-bezier(.22,1,.36,1)}
+a:focus-visible,button:focus-visible,#seal:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pend{opacity:1;translate:none}}
+</style>
+<noscript><style>#seal{display:none!important}#inv{display:block!important}</style></noscript>
 </head>
 <body>
 
-  <!-- ════════════════════════════════
-       ENVELOPE SCREEN
-  ════════════════════════════════ -->
-  <div id="envelope-screen" role="button" tabindex="0" aria-label="Tap to open invitation">
-    <div class="envelope-body" aria-hidden="true">
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <line x1="0" y1="100" x2="50" y2="60" stroke="rgba(44,24,16,0.35)" stroke-width="0.3"/>
-        <line x1="100" y1="100" x2="50" y2="60" stroke="rgba(44,24,16,0.35)" stroke-width="0.3"/>
-        <line x1="0" y1="0" x2="50" y2="40" stroke="rgba(44,24,16,0.35)" stroke-width="0.3"/>
-        <line x1="100" y1="0" x2="50" y2="40" stroke="rgba(44,24,16,0.35)" stroke-width="0.3"/>
-        <g fill="rgba(201,146,74,0.4)">
-          <circle cx="2" cy="10" r="0.5"/><circle cx="2" cy="20" r="0.5"/><circle cx="2" cy="30" r="0.5"/>
-          <circle cx="2" cy="40" r="0.5"/><circle cx="2" cy="50" r="0.5"/><circle cx="2" cy="60" r="0.5"/>
-          <circle cx="2" cy="70" r="0.5"/><circle cx="2" cy="80" r="0.5"/><circle cx="2" cy="90" r="0.5"/>
-          <circle cx="98" cy="10" r="0.5"/><circle cx="98" cy="20" r="0.5"/><circle cx="98" cy="30" r="0.5"/>
-          <circle cx="98" cy="40" r="0.5"/><circle cx="98" cy="50" r="0.5"/><circle cx="98" cy="60" r="0.5"/>
-          <circle cx="98" cy="70" r="0.5"/><circle cx="98" cy="80" r="0.5"/><circle cx="98" cy="90" r="0.5"/>
-        </g>
-        <g fill="rgba(250,243,232,0.55)">
-          <circle cx="18" cy="25" r="1"/><circle cx="78" cy="18" r="0.8"/>
-          <circle cx="88" cy="65" r="1"/><circle cx="12" cy="72" r="0.8"/>
-          <circle cx="55" cy="82" r="1"/><circle cx="35" cy="15" r="0.7"/>
-          <circle cx="72" cy="85" r="0.9"/><circle cx="25" cy="88" r="0.8"/>
-        </g>
-      </svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="box" viewBox="0 0 48 48"><rect x="7" y="20" width="34" height="22" rx="3" fill="#C9924A" stroke="#7A3B1E" stroke-width="1.6"/><rect x="5" y="14" width="38" height="9" rx="3" fill="#E2B87A" stroke="#7A3B1E" stroke-width="1.6"/><path d="M24 14v28" stroke="#7A3B1E" stroke-width="3"/><path d="M24 14c-3-9-12-8-10-3s10 3 10 3zm0 0c3-9 12-8 10-3s-10 3-10 3z" fill="#FAF3E8" stroke="#7A3B1E" stroke-width="1.6"/></symbol></svg>
+
+<div id="inv">
+<section class="count" aria-label="Countdown">
+  <div class="wrap rv">
+    <p class="eyebrow">Themba &amp; Lisa · Counting down to our big day</p>
+    <h2>Until We Celebrate</h2>
+    <div class="tiles" id="tiles" role="timer" aria-live="off">
+      <div class="tile"><div class="num" id="d">--</div><div class="unit">Days</div></div>
+      <div class="tile"><div class="num" id="h">--</div><div class="unit">Hours</div></div>
+      <div class="tile"><div class="num" id="m">--</div><div class="unit">Minutes</div></div>
+      <div class="tile"><div class="num" id="s">--</div><div class="unit">Seconds</div></div>
     </div>
+    <span class="script sleeps" id="sleeps">Only a few sleeps to go ♥</span>
+    <p class="when">Saturday · 19 December 2026 · 13h00 · Kempton Park</p>
+  </div>
+</section>
 
-    <div class="seal-container">
-      <div class="dancers-wrap" aria-hidden="true">
-        <svg focusable="false" aria-hidden="true" class="env-dancer env-dancer--groom" width="54" height="96" viewBox="0 0 54 96" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="groom-skin" x1="0" x2="1"><stop stop-color="#643c28"/><stop offset=".5" stop-color="#b77d51"/><stop offset="1" stop-color="#805035"/></linearGradient><linearGradient id="groom-hide" x1="0" x2="1"><stop stop-color="#59351f"/><stop offset=".5" stop-color="#d4ad70"/><stop offset="1" stop-color="#82502c"/></linearGradient></defs>
-<g stroke-linecap="round" stroke-linejoin="round">
-<path d="M23 58 Q21 66 20 73 L12 84 Q9 87 5 87 Q3 90 7 91 L15 90 L25 77 Q29 68 30 61Z" fill="url(#groom-skin)"/>
-<path d="M32 59 Q35 69 42 73 L39 82 Q36 84 37 87 L44 87 Q48 85 46 82 L49 73 Q49 70 44 67 L39 57Z" fill="url(#groom-skin)"/>
-<path d="M22 28 Q17 28 15 35 L10 40 L5 34 Q3 30 1 32 Q0 35 3 39 L9 46 Q12 48 16 43 L24 35Z" fill="url(#groom-skin)"/>
-<g class="dance-arm"><path d="M34 28 Q38 27 41 24 L44 16 L43 11 Q44 8 46 10 L48 15 Q49 17 48 21 L44 30 Q42 34 36 36Z" fill="url(#groom-skin)"/></g>
-<path d="M27 23 L26 28 Q21 28 20 34 Q22 41 22 49 L39 49 Q38 41 38 33 Q38 28 32 27 L32 23Z" fill="url(#groom-skin)"/>
-<path d="M24 35 Q28 39 30 34 M32 34 Q34 39 36 35 M30 37 L29 45" fill="none" stroke="#d3a16f" stroke-width=".65" opacity=".7"/>
-<path d="M24 10 Q27 5 33 8 Q37 10 36 17 L35 22 Q32 27 28 25 Q25 23 25 19 L23 18Z" fill="url(#groom-skin)"/>
-<path d="M24 12 Q23 6 29 5 Q36 5 37 11 L34 10 L25 13Z" fill="#302117"/>
-<path d="M25 12 L36 10 L36 13 L25 15Z" fill="#cfa671"/><path d="M26 13 L28 12 L30 13 L32 11 L34 12" fill="none" stroke="#503122" stroke-width=".8"/>
-<ellipse cx="35" cy="17" rx=".65" ry=".55" fill="#26180f"/><path d="M34 18 L36 20 L34 20 M30 22 Q32 23 34 22" fill="none" stroke="#563222" stroke-width=".7"/>
-<path d="M22 47 Q30 50 39 47 L41 58 Q29 65 18 59Z" fill="url(#groom-hide)" stroke="#543420" stroke-width=".6"/>
-<path d="M22 50 L20 59 M27 51 L26 61 M32 51 L32 61 M37 50 L39 58" stroke="#f1d19c" stroke-width="1.3"/>
-<path d="M22 47 Q30 50 39 47" fill="none" stroke="#efe0bd" stroke-width="2"/>
-<path d="M18 74 L23 77 M39 77 L44 79" stroke="#ece0c4" stroke-width="3"/>
-</g></svg>
-        <svg focusable="false" aria-hidden="true" class="env-dancer env-dancer--bride" width="54" height="96" viewBox="0 0 54 96" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bride-skin" x1="0" x2="1"><stop stop-color="#774830"/><stop offset=".55" stop-color="#c58e60"/><stop offset="1" stop-color="#875335"/></linearGradient><linearGradient id="bride-skirt" x1="0" x2="1"><stop stop-color="#6e3b22"/><stop offset=".5" stop-color="#ca9657"/><stop offset="1" stop-color="#82502f"/></linearGradient></defs>
-<g stroke-linecap="round" stroke-linejoin="round">
-<path d="M19 76 L18 83 L10 89 Q7 89 7 91 Q12 93 16 90 L24 85 L25 77 M34 77 L36 84 L43 89 Q48 92 49 89 L40 82 L40 75" fill="url(#bride-skin)"/>
-<path d="M22 30 Q18 29 14 25 L10 19 L11 14 Q10 11 8 13 L7 18 Q6 21 8 24 L13 32 Q17 36 23 37Z" fill="url(#bride-skin)"/>
-<g class="dance-arm"><path d="M32 30 Q36 30 40 35 L44 39 L47 32 Q47 28 49 28 Q52 28 50 33 L48 43 Q46 47 42 44 L32 37Z" fill="url(#bride-skin)"/></g>
-<path d="M24 24 L24 29 Q19 31 21 36 L23 43 L20 48 L36 48 L33 42 L35 34 Q35 30 30 29 L30 24Z" fill="url(#bride-skin)"/>
-<path d="M22 33 Q27 38 33 33 L32 41 Q27 44 23 40Z" fill="#f0d8ad"/>
-<path d="M23 34 L26 37 L29 34 L32 37 M23 40 L32 40" fill="none" stroke="#976134" stroke-width=".9"/>
-<path d="M21 14 Q24 8 30 10 Q35 12 34 19 L32 24 Q30 27 26 26 Q22 25 22 20 L20 18Z" fill="url(#bride-skin)"/>
-<path d="M23 18 Q20 10 27 9 Q33 9 35 16 L33 21 L32 15Z" fill="#342018"/>
-<path d="M17 13 Q17 4 27 3 Q38 3 39 12 L37 15 Q27 11 18 16Z" fill="#b97840" stroke="#eed2a0" stroke-width=".8"/>
-<path d="M19 8 Q27 5 36 8 M18 11 Q27 8 37 11 M21 5 L22 12 M26 4 L27 12 M32 5 L32 12" fill="none" stroke="#ebc995" stroke-width=".7"/>
-<ellipse cx="24" cy="19" rx=".6" ry=".5" fill="#301c12"/><path d="M23 20 L21 22 L24 22 M24 24 Q26 25 28 24" fill="none" stroke="#69422b" stroke-width=".6"/>
-<circle cx="32" cy="23" r="1.1" fill="#e8c785"/>
-<path d="M21 46 Q27 48 35 46 Q38 58 45 69 L48 77 Q30 86 8 77 Q17 60 21 46Z" fill="url(#bride-skirt)" stroke="#5d3521" stroke-width=".7"/>
-<path d="M22 50 Q20 67 16 76 M27 51 L26 79 M32 51 Q33 68 36 78 M36 52 Q38 67 43 76" fill="none" stroke="#e2b87a" stroke-width="1.2"/>
-<path d="M11 74 Q28 81 45 74 M10 77 Q28 84 47 77" fill="none" stroke="#f0dbb4" stroke-width="1.3"/>
-<path d="M20 46 Q28 49 36 46" fill="none" stroke="#f0dbb4" stroke-width="2"/>
-<path d="M17 83 L21 85 M38 83 L41 85" stroke="#ead4a6" stroke-width="2"/>
-</g></svg>
-      </div>
-
-      <svg class="wax-seal" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Wax seal — tap to open">
-        <defs>
-          <radialGradient id="sealGrad" cx="38%" cy="35%" r="65%"><stop offset="0%" stop-color="#E8975A"/><stop offset="40%" stop-color="#C05A1A"/><stop offset="100%" stop-color="#7A2E08"/></radialGradient>
-          <radialGradient id="sealInner" cx="40%" cy="38%" r="60%"><stop offset="0%" stop-color="#D4844A"/><stop offset="100%" stop-color="#8B3A10"/></radialGradient>
-        </defs>
-        <path d="M100,12 C108,8 118,10 122,18 C128,14 138,14 142,22 C150,20 158,26 156,34 C164,36 168,44 164,52 C172,56 172,66 166,70 C170,78 166,88 158,90 C158,98 152,106 144,106 C142,114 134,120 126,118 C122,126 114,130 106,126 C102,134 94,134 90,126 C82,130 74,126 70,118 C62,120 54,114 52,106 C44,106 38,98 38,90 C30,88 26,78 30,70 C24,66 24,56 32,52 C28,44 32,36 40,34 C38,26 46,20 54,22 C58,14 68,14 74,18 C78,10 90,8 100,12Z" fill="url(#sealGrad)"/>
-        <circle cx="100" cy="70" r="52" fill="url(#sealInner)" stroke="rgba(250,200,140,0.25)" stroke-width="1.5"/>
-        <circle cx="100" cy="70" r="44" fill="none" stroke="rgba(250,200,140,0.2)" stroke-width="0.8"/>
-        <text x="100" y="62" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="22" font-style="italic" fill="rgba(250,243,232,0.92)" letter-spacing="2">T</text>
-        <text x="100" y="80" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="13" font-style="italic" fill="rgba(232,183,122,0.85)" letter-spacing="3">&amp;</text>
-        <text x="100" y="97" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="22" font-style="italic" fill="rgba(250,243,232,0.92)" letter-spacing="2">L</text>
-        <ellipse cx="86" cy="52" rx="12" ry="7" fill="rgba(255,255,255,0.12)" transform="rotate(-20,86,52)"/>
-      </svg>
-
-      <div class="tap-prompt" aria-hidden="true">
-        <svg class="tap-hand" width="32" height="36" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 20 L12 5 C12 1,17 1,17 5 L17 17 C18 14,22 15,22 18 C24 15,27 17,27 20 C29 18,31 21,30 24 L29 29 C28 33,25 35,21 34 L17 33 C15 32,13 30,12 28 L6 22 C4 20,5 17,7 17 C9 17,10 19,12 20Z" fill="rgba(250,220,160,0.85)" stroke="rgba(201,146,74,0.6)" stroke-width="0.8" stroke-linejoin="round"/>
-          <path d="M17 18 L17 23 M22 19 L22 24 M27 21 L27 25 M12 21 L15 25" fill="none" stroke="rgba(122,59,30,0.55)" stroke-width="0.8" stroke-linecap="round"/>
-        </svg>
-        <p class="seal-label">Tap the seal to open<br><em style="font-size:0.82em;letter-spacing:0.06em;">— iLobola Lento —</em></p>
+<section class="gifts" aria-label="Gift guide">
+  <div class="wrap rv">
+    <p class="eyebrow">With love</p>
+    <span class="script" style="font-size:clamp(40px,10vw,58px);color:var(--accent)">Gift Guide</span>
+    <p class="sub">Your presence is our greatest gift. Should you wish to bless us further, here are a few ideas to help us build our home and begin our journey.</p>
+    <div class="gg">
+      <div class="gift"><svg><use href="#box"/></svg><h3>Mr Price Home</h3><p>Gift Card</p></div>
+      <div class="gift"><svg><use href="#box"/></svg><h3>Carrol Boyes</h3><p>Gift Voucher</p></div>
+      <div class="gift"><svg><use href="#box"/></svg><h3>Woolworths</h3><p>Gift Voucher</p></div>
+      <div class="gift"><svg><use href="#box"/></svg><h3>Game</h3><p>Gift Voucher</p></div>
+      <div class="gift hm"><h3>♥ Honeymoon Contribution ♥</h3><p>Help us make our first adventure unforgettable</p>
+        <div class="bank"><span>Bank</span><b>FNB</b><span>Account</span><b>Cheque</b><span>Number</span><b id="acc">63110808392</b><span>Reference</span><b>Honeymoon</b></div><br>
+        <button class="btn" id="copy" type="button">Copy Account Number</button>
+        <p class="msg" id="msg" aria-live="polite"></p>
       </div>
     </div>
   </div>
+</section>
 
-  <!-- ════════════════════════════════
-       MAIN INVITATION
-  ════════════════════════════════ -->
-  <div id="invitation">
+</div>
 
-    <nav class="inv-nav" aria-label="Couple names">
-      <span class="inv-nav-name">Themba &amp; Lisa</span>
-    </nav>
+<script>
+(function(){
+  var inv=document.getElementById('inv');
+  var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!rm&&'IntersectionObserver' in window){
+    var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pend');e.target.classList.add('rdy');o.unobserve(e.target)}})},{threshold:.08});
+    inv.querySelectorAll('.rv').forEach(function(t){t.classList.add('pend');o.observe(t)});
+  }
 
-    <!-- ── HERO ── -->
-    <section class="hero" aria-label="Wedding invitation hero">
+  var target=new Date('2026-12-19T13:00:00+02:00').getTime();
+  var el={d:document.getElementById('d'),h:document.getElementById('h'),m:document.getElementById('m'),s:document.getElementById('s')},sl=document.getElementById('sleeps');
+  function p(n){return n<10?'0'+n:''+n}
+  function tick(){
+    var diff=target-Date.now();
+    if(diff<=0){
+      document.getElementById('tiles').style.display='none';
+      sl.textContent='Today is the day ♥ Let’s celebrate!';return;
+    }
+    var s=Math.floor(diff/1000),d=Math.floor(s/86400);
+    el.d.textContent=d;el.h.textContent=p(Math.floor(s%86400/3600));el.m.textContent=p(Math.floor(s%3600/60));el.s.textContent=p(s%60);
+    sl.textContent=d===0?'It’s almost time ♥':(d===1?'Only 1 sleep to go ♥':'Only '+d+' sleeps to go ♥');
+  }
+  tick();setInterval(tick,1000);
 
-      <!-- ═══ COW 4 — hero bottom left — small, espresso dark ═══ -->
-      <div class="zd zd-l" style="bottom:4%;opacity:0.65;" aria-hidden="true">
-        <svg focusable="false" aria-hidden="true" width="95" height="76" viewBox="0 0 110 88" xmlns="http://www.w3.org/2000/svg"><g stroke="#44291c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M36 52 L34 78 L29 80 L28 54 M48 55 L46 79 L41 80 L40 55 M77 54 L80 78 L85 80 L85 51 M66 56 L68 78 L73 80 L74 53" fill="#79513a"/><path d="M88 34 Q101 33 98 54 L101 63" fill="none"/><path d="M98 60 Q105 63 101 70 Q95 66 98 60" fill="#44291c"/><path d="M26 31 Q37 22 65 26 Q88 25 91 40 L87 57 Q66 64 43 57 L30 52 L24 44Z" fill="#b88a62"/><path d="M45 27 Q40 37 50 42 Q65 43 59 27 M74 29 Q64 44 76 52 L87 49 L88 37Z" fill="#f4e6cc" stroke="none"/><path d="M32 32 L28 23 L18 24 L14 35 L10 45 Q11 52 21 51 L30 43Z" fill="#79513a"/><path d="M18 25 Q9 22 10 13 Q13 20 20 20 M25 24 Q31 19 28 10 Q25 18 23 20" fill="#e8d5b0"/><path d="M15 30 Q4 24 5 31 Q8 36 15 34 M28 29 Q36 23 35 30 L29 34" fill="#b88a62"/><path d="M10 43 Q17 39 24 43 L22 50 Q12 55 10 48Z" fill="#d0ad8b"/><circle cx="19" cy="34" r="1.8" fill="#24150f" stroke="none"/><path d="M13 46 L14 46 M20 46 L21 46 M29 79 L35 79 M41 79 L47 79 M68 79 L74 79 M80 79 L86 79" stroke="#24150f" stroke-width="3"/><path d="M60 59 Q65 67 71 60" fill="#d0ad8b"/></g></svg>
-      </div>
-
-      <!-- ═══ COLOURED SHIELD — LEFT ═══ -->
-      <div class="zd zd-l zd-mid" aria-hidden="true">
-        <svg focusable="false" aria-hidden="true" width="86" height="156" viewBox="0 0 86 156" xmlns="http://www.w3.org/2000/svg"><g transform="scale(1.075 1.04)"><path d="M40 5 Q73 24 73 70 Q72 113 40 145 Q8 113 7 70 Q7 24 40 5Z" fill="#493025" stroke="#c9924a" stroke-width="1.7"/><path d="M40 12 Q16 29 14 66 Q13 110 40 136 Q65 107 66 65 Q63 31 40 12Z" fill="#d7c2a2"/><path d="M21 31 Q28 22 38 16 L33 48 L16 60 M49 29 L62 43 L64 68 L48 58Z M16 86 L34 78 L30 118 L22 105Z M49 87 L63 79 L57 109 L43 132Z" fill="#493025"/><path d="M40 7 L40 143" stroke="#a77340" stroke-width="3"/><g stroke="#f9efd9" stroke-width="3" stroke-linecap="round"><path d="M32 47 L48 47"/><path d="M32 55 L48 55"/><path d="M32 63 L48 63"/><path d="M32 71 L48 71"/><path d="M32 79 L48 79"/><path d="M32 87 L48 87"/><path d="M32 95 L48 95"/></g><path d="M40 15 L40 135" stroke="#392319" stroke-width="1"/></g></svg>
-      </div>
-
-      <!-- ═══ COLOURED SPEAR — RIGHT ═══ -->
-      <div class="zd zd-r zd-mid" aria-hidden="true">
-        <svg focusable="false" aria-hidden="true" width="36" height="175" viewBox="0 0 36 175" xmlns="http://www.w3.org/2000/svg"><g transform="scale(1.0588235294117647 1.0)"><g stroke-linecap="round" stroke-linejoin="round"><path d="M17 49 L17 168" stroke="#432719" stroke-width="6"/><path d="M16 67 L16 165" stroke="#b78551" stroke-width="1.4"/><path d="M17 4 Q8 21 5 34 Q5 45 17 53 Q29 45 29 34 Q26 21 17 4Z" fill="#c5c8bd" stroke="#594a39" stroke-width="1.3"/><path d="M17 5 L17 51 L7 34Z" fill="#eeeadc"/><path d="M17 8 L17 49" stroke="#766b58"/><path d="M12 53 L22 53 L22 65 L12 65Z" fill="#513020"/><path d="M12 55 L22 57 M12 59 L22 61 M12 63 L22 65" stroke="#d6ab6c" stroke-width="1.6"/></g></g></svg>
-      </div>
-
-      <div class="hero-inner">
-        <p class="hero-eyebrow">A Love Celebration</p>
-
-        <!-- ═══ CORDIALLY INVITED TEXT — NEW ═══ -->
-        <p class="hero-cordially">
-          You are cordially invited to the<br>
-          <em>Lobola / Roora Celebration</em><br>
-          of
-        </p>
-
-        <span class="hero-names">Themba</span>
-        <span class="hero-ampersand">&amp;</span>
-        <span class="hero-names">Lisa</span>
-
-        <div class="hero-divider" aria-hidden="true">
-          <div class="hero-divider-line"></div>
-          <div class="hero-divider-diamond"></div>
-          <div class="hero-divider-line"></div>
-        </div>
-
-        <div class="hero-details">
-          <div>
-            <p class="hero-detail-label">Date </p>
-            <p class="hero-detail-value">19 December 2026</p>
-          </div>
-          <div>
-            <p class="hero-detail-label">Time </p>
-            <p class="hero-detail-value">13h00</p>
-          </div>
-          <div>
-            <p class="hero-detail-label">Venue </p>
-            <p class="hero-detail-value">URlyfstyle Cottage</p>
-          </div>
-        </div>
-
-        <div class="hero-tagline">
-          Mkhize &amp; Sixpence — Together we unite our hearts
-          <span> &nbsp;·&nbsp; </span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── FAMILIES ── -->
-    <section class="families-section" aria-label="Family invitation">
-
-      <!-- ═══ COLOURED SPEAR — LEFT lean ═══ -->
-      <div class="zd zd-l zd-lean-l" aria-hidden="true">
-        <svg focusable="false" aria-hidden="true" width="32" height="158" viewBox="0 0 32 158" xmlns="http://www.w3.org/2000/svg"><g transform="scale(0.9411764705882353 0.9028571428571428)"><g stroke-linecap="round" stroke-linejoin="round"><path d="M17 49 L17 168" stroke="#432719" stroke-width="6"/><path d="M16 67 L16 165" stroke="#b78551" stroke-width="1.4"/><path d="M17 4 Q8 21 5 34 Q5 45 17 53 Q29 45 29 34 Q26 21 17 4Z" fill="#c5c8bd" stroke="#594a39" stroke-width="1.3"/><path d="M17 5 L17 51 L7 34Z" fill="#eeeadc"/><path d="M17 8 L17 49" stroke="#766b58"/><path d="M12 53 L22 53 L22 65 L12 65Z" fill="#513020"/><path d="M12 55 L22 57 M12 59 L22 61 M12 63 L22 65" stroke="#d6ab6c" stroke-width="1.6"/></g></g></svg>
-      </div>
-
-      <!-- ═══ COLOURED SHIELD — RIGHT (flipped) ═══ -->
-      <div class="zd zd-r zd-mid-flipx" aria-hidden="true">
-        <svg focusable="false" aria-hidden="true" width="80" height="146" viewBox="0 0 80 146" xmlns="http://www.w3.org/2000/svg"><g transform="scale(1.0 0.9733333333333334)"><path d="M40 5 Q73 24 73 70 Q72 113 40 145 Q8 113 7 70 Q7 24 40 5Z" fill="#493025" stroke="#c9924a" stroke-width="1.7"/><path d="M40 12 Q16 29 14 66 Q13 110 40 136 Q65 107 66 65 Q63 31 40 12Z" fill="#d7c2a2"/><path d="M21 31 Q28 22 38 16 L33 48 L16 60 M49 29 L62 43 L64 68 L48 58Z M16 86 L34 78 L30 118 L22 105Z M49 87 L63 79 L57 109 L43 132Z" fill="#493025"/><path d="M40 7 L40 143" stroke="#a77340" stroke-width="3"/><g stroke="#f9efd9" stroke-width="3" stroke-linecap="round"><path d="M32 47 L48 47"/><path d="M32 55 L48 55"/><path d="M32 63 L48 63"/><path d="M32 71 L48 71"/><path d="M32 79 L48 79"/><path d="M32 87 L48 87"/><path d="M32 95 L48 95"/></g><path d="M40 15 L40 135" stroke="#392319" stroke-width="1"/></g></svg>
-      </div>
-
-      <!-- ═══ COLOURED UMQHELE — bottom right ═══ -->
-      <div class="zd zd-r zd-bot" aria-hidden="true">
-        <svg focusable="false" aria-hidden="true" width="78" height="78" viewBox="0 0 78 78" xmlns="http://www.w3.org/2000/svg"><g stroke="#543322" stroke-width="1.2" stroke-linejoin="round"><path d="M8 33 Q39 16 70 33 L67 52 Q39 38 11 52Z" fill="#513425"/><path d="M8 33 Q39 43 70 33 L67 52 Q39 63 11 52Z" fill="#cfa671"/><path d="M10 37 Q39 47 69 37 M11 49 Q39 59 67 49" fill="none" stroke="#f7e7c8" stroke-width="2"/><path d="M17 40 L23 47 L29 42 L35 50 L41 44 L47 50 L53 42 L59 47 L65 40" fill="none" stroke="#57372a" stroke-width="2.5"/><path d="M59 31 Q66 18 62 8 Q56 16 57 30" fill="#f4e5c9"/><path d="M62 10 L59 29" stroke="#9c744c"/><path d="M11 33 Q39 21 58 29" fill="none" stroke="#b88a62" stroke-width="4" stroke-dasharray="1 3"/></g></svg>
-      </div>
-
-      <!-- ═══ COW 1 — families bottom left — dark brown/white ═══ -->
-      <div class="zd zd-l zd-bot" aria-hidden="true">
-        <svg focusable="false" aria-hidden="true" width="110" height="88" viewBox="0 0 110 88" xmlns="http://www.w3.org/2000/svg"><g stroke="#44291c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M36 52 L34 78 L29 80 L28 54 M48 55 L46 79 L41 80 L40 55 M77 54 L80 78 L85 80 L85 51 M66 56 L68 78 L73 80 L74 53" fill="#79513a"/><path d="M88 34 Q101 33 98 54 L101 63" fill="none"/><path d="M98 60 Q105 63 101 70 Q95 66 98 60" fill="#44291c"/><path d="M26 31 Q37 22 65 26 Q88 25 91 40 L87 57 Q66 64 43 57 L30 52 L24 44Z" fill="#b88a62"/><path d="M45 27 Q40 37 50 42 Q65 43 59 27 M74 29 Q64 44 76 52 L87 49 L88 37Z" fill="#f4e6cc" stroke="none"/><path d="M32 32 L28 23 L18 24 L14 35 L10 45 Q11 52 21 51 L30 43Z" fill="#79513a"/><path d="M18 25 Q9 22 10 13 Q13 20 20 20 M25 24 Q31 19 28 10 Q25 18 23 20" fill="#e8d5b0"/><path d="M15 30 Q4 24 5 31 Q8 36 15 34 M28 29 Q36 23 35 30 L29 34" fill="#b88a62"/><path d="M10 43 Q17 39 24 43 L22 50 Q12 55 10 48Z" fill="#d0ad8b"/><circle cx="19" cy="34" r="1.8" fill="#24150f" stroke="none"/><path d="M13 46 L14 46 M20 46 L21 46 M29 79 L35 79 M41 79 L47 79 M68 79 L74 79 M80 79 L86 79" stroke="#24150f" stroke-width="3"/><path d="M60 59 Q65 67 71 60" fill="#d0ad8b"/></g></svg>
-      </div>
-
-      <div class="families-inner">
-        <p class="section-eyebrow">Invitation </p>
-        <div class="families-split">
-          <div class="family-block">
-            <p class="family-surname">Mkhize</p>
-            <p class="family-house">Family</p>
-          </div>
-          <div class="families-diamond" aria-hidden="true"></div>
-          <div class="family-block">
-            <p class="family-surname">Sixpence</p>
-            <p class="family-house">Family</p>
-          </div>
-        </div>
-        <p class="families-invite-text">
-          joyfully request the honour of your presence<br>
-          at the Lobola celebration of their children
-        </p>
-        <span class="families-names-script">Themba &amp; Lisa</span>
-        <p class="families-event-detail">
-          Saturday · 19 December 2026<br>
-          URlyfstyle Cottage, Kempton Park
-        </p>
-      </div>
-    </section>
-
-    <!-- ── STORY ── -->
-    <section class="story-section" aria-label="Love story">
-
-      <!-- ═══ COLOURED SPEAR — left lean ═══ -->
-      <div class="zd zd-l zd-lean-l" aria-hidden="true">
-        <svg focusable="false" aria-hidden="true" width="30" height="144" viewBox="0 0 30 144" xmlns="http://www.w3.org/2000/svg"><g transform="scale(0.8823529411764706 0.8228571428571428)"><g stroke-linecap="round" stroke-linejoin="round"><path d="M17 49 L17 168" stroke="#432719" stroke-width="6"/><path d="M16 67 L16 165" stroke="#b78551" stroke-width="1.4"/><path d="M17 4 Q8 21 5 34 Q5 45 17 53 Q29 45 29 34 Q26 21 17 4Z" fill="#c5c8bd" stroke="#594a39" stroke-width="1.3"/><path d="M17 5 L17 51 L7 34Z" fill="#eeeadc"/><path d="M17 8 L17 49" stroke="#766b58"/><path d="M12 53 L22 53 L22 65 L12 65Z" fill="#513020"/><path d="M12 55 L22 57 M12 59 L22 61 M12 63 L22 65" stroke="#d6ab6c" stroke-width="1.6"/></g></g></svg>
-      </div>
-
-      <!-- ═══ COLOURED UMQHELE — right ═══ -->
-      <div class="zd zd-r zd-mid" aria-hidden="true">
-        <svg focusable="false" aria-hidden="true" width="76" height="76" viewBox="0 0 76 76" xmlns="http://www.w3.org/2000/svg"><g transform="scale(0.9743589743589743 0.9743589743589743)"><g stroke="#543322" stroke-width="1.2" stroke-linejoin="round"><path d="M8 33 Q39 16 70 33 L67 52 Q39 38 11 52Z" fill="#513425"/><path d="M8 33 Q39 43 70 33 L67 52 Q39 63 11 52Z" fill="#cfa671"/><path d="M10 37 Q39 47 69 37 M11 49 Q39 59 67 49" fill="none" stroke="#f7e7c8" stroke-width="2"/><path d="M17 40 L23 47 L29 42 L35 50 L41 44 L47 50 L53 42 L59 47 L65 40" fill="none" stroke="#57372a" stroke-width="2.5"/><path d="M59 31 Q66 18 62 8 Q56 16 57 30" fill="#f4e5c9"/><path d="M62 10 L59 29" stroke="#9c744c"/><path d="M11 33 Q39 21 58 29" fill="none" stroke="#b88a62" stroke-width="4" stroke-dasharray="1 3"/></g></g></svg>
-      </div>
-
-      <!-- ═══ COW 2 — story right — golden tan, facing left ═══ -->
-      <div class="zd zd-r zd-lean-r" style="right: clamp(4px,2vw,28px);" aria-hidden="true">
-        <svg focusable="false" aria-hidden="true" width="110" height="88" viewBox="0 0 110 88" xmlns="http://www.w3.org/2000/svg"><g transform="translate(110 0) scale(-1 1)"><g stroke="#44291c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M36 52 L34 78 L29 80 L28 54 M48 55 L46 79 L41 80 L40 55 M77 54 L80 78 L85 80 L85 51 M66 56 L68 78 L73 80 L74 53" fill="#79513a"/><path d="M88 34 Q101 33 98 54 L101 63" fill="none"/><path d="M98 60 Q105 63 101 70 Q95 66 98 60" fill="#44291c"/><path d="M26 31 Q37 22 65 26 Q88 25 91 40 L87 57 Q66 64 43 57 L30 52 L24 44Z" fill="#b88a62"/><path d="M45 27 Q40 37 50 42 Q65 43 59 27 M74 29 Q64 44 76 52 L87 49 L88 37Z" fill="#f4e6cc" stroke="none"/><path d="M32 32 L28 23 L18 24 L14 35 L10 45 Q11 52 21 51 L30 43Z" fill="#79513a"/><path d="M18 25 Q9 22 10 13 Q13 20 20 20 M25 24 Q31 19 28 10 Q25 18 23 20" fill="#e8d5b0"/><path d="M15 30 Q4 24 5 31 Q8 36 15 34 M28 29 Q36 23 35 30 L29 34" fill="#b88a62"/><path d="M10 43 Q17 39 24 43 L22 50 Q12 55 10 48Z" fill="#d0ad8b"/><circle cx="19" cy="34" r="1.8" fill="#24150f" stroke="none"/><path d="M13 46 L14 46 M20 46 L21 46 M29 79 L35 79 M41 79 L47 79 M68 79 L74 79 M80 79 L86 79" stroke="#24150f" stroke-width="3"/><path d="M60 59 Q65 67 71 60" fill="#d0ad8b"/></g></g></svg>
-      </div>
-
-      <div class="story-inner">
-        <h2 class="story-heading">The Story of Their Love</h2>
-        <p class="story-sub"> &nbsp;·&nbsp; </p>
-        <div class="story-card">
-          <p class="story-card-label">The Meeting</p>
-          <span class="story-card-sub"></span>
-          <p class="story-text">Their story began on 20 September 2025 at a musical art event curated by a mutual friend and Lisa's brother. Although Themba had seen Lisa from time to time and already knew who she was, she had never really paid much attention to him. That changed when she arrived at the event and noticed him playing music. Her first thought was simply that he had great taste in music. Before the event began, Themba invited everyone to share a song that could be played while they waited. Later that evening, as Lisa was leaving, their paths crossed and she said goodbye. He already knew her name, but Lisa, being terrible with names, admitted that she couldn't remember his. With a smile, Themba told her she could call him <em>"that mysterious guy."</em> She laughed and said she would do exactly that the next time they crossed paths.</p>
-        </div>
-        <span class="story-quote" aria-hidden="true">It all began with music &amp; a forgotten name…</span>
-      </div>
-    </section>
-
-    <!-- ── VENUE ── -->
-    <section class="venue-section" aria-label="Venue details">
-
-      <!-- ═══ SHIELD — LEFT (softer on dark bg) ═══ -->
-      <div class="zd zd-l zd-mid" style="opacity:0.6;" aria-hidden="true">
-        <svg focusable="false" aria-hidden="true" width="70" height="128" viewBox="0 0 70 128" xmlns="http://www.w3.org/2000/svg"><g transform="scale(0.875 0.8533333333333334)"><path d="M40 5 Q73 24 73 70 Q72 113 40 145 Q8 113 7 70 Q7 24 40 5Z" fill="#493025" stroke="#c9924a" stroke-width="1.7"/><path d="M40 12 Q16 29 14 66 Q13 110 40 136 Q65 107 66 65 Q63 31 40 12Z" fill="#d7c2a2"/><path d="M21 31 Q28 22 38 16 L33 48 L16 60 M49 29 L62 43 L64 68 L48 58Z M16 86 L34 78 L30 118 L22 105Z M49 87 L63 79 L57 109 L43 132Z" fill="#493025"/><path d="M40 7 L40 143" stroke="#a77340" stroke-width="3"/><g stroke="#f9efd9" stroke-width="3" stroke-linecap="round"><path d="M32 47 L48 47"/><path d="M32 55 L48 55"/><path d="M32 63 L48 63"/><path d="M32 71 L48 71"/><path d="M32 79 L48 79"/><path d="M32 87 L48 87"/><path d="M32 95 L48 95"/></g><path d="M40 15 L40 135" stroke="#392319" stroke-width="1"/></g></svg>
-      </div>
-
-      <!-- ═══ SPEAR — RIGHT (softer) ═══ -->
-      <div class="zd zd-r zd-lean-r" style="opacity:0.6;" aria-hidden="true">
-        <svg focusable="false" aria-hidden="true" width="30" height="144" viewBox="0 0 30 144" xmlns="http://www.w3.org/2000/svg"><g transform="scale(0.8823529411764706 0.8228571428571428)"><g stroke-linecap="round" stroke-linejoin="round"><path d="M17 49 L17 168" stroke="#432719" stroke-width="6"/><path d="M16 67 L16 165" stroke="#b78551" stroke-width="1.4"/><path d="M17 4 Q8 21 5 34 Q5 45 17 53 Q29 45 29 34 Q26 21 17 4Z" fill="#c5c8bd" stroke="#594a39" stroke-width="1.3"/><path d="M17 5 L17 51 L7 34Z" fill="#eeeadc"/><path d="M17 8 L17 49" stroke="#766b58"/><path d="M12 53 L22 53 L22 65 L12 65Z" fill="#513020"/><path d="M12 55 L22 57 M12 59 L22 61 M12 63 L22 65" stroke="#d6ab6c" stroke-width="1.6"/></g></g></svg>
-      </div>
-
-      <div class="venue-inner">
-        <p class="venue-eyebrow">Venue</p>
-        <h2 class="venue-name">URlyfstyle Cottage</h2>
-        <p class="venue-address">
-          7 Hadida Crescent<br>
-          Kempton Park, 1618<br>
-          Gauteng, South Africa
-        </p>
-        <div class="venue-details-grid">
-          <div class="venue-detail-cell">
-            <p class="venue-detail-label">Date</p>
-            <p class="venue-detail-value">19 December 2026</p>
-          </div>
-          <div class="venue-detail-cell">
-            <p class="venue-detail-label">Arrival</p>
-            <p class="venue-detail-value">13h00</p>
-          </div>
-        </div>
-        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=7+Hadida+Crescent+Kempton+Park+1618" target="_blank" rel="noopener noreferrer" aria-label="Open venue in maps">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 1C5.24 1 3 3.24 3 6c0 3.5 5 9 5 9s5-5.5 5-9c0-2.76-2.24-5-5-5zm0 6.8c-1 0-1.8-.8-1.8-1.8S7 4.2 8 4.2s1.8.8 1.8 1.8S9 7.8 8 7.8z" fill="currentColor"/></svg>
-          Open in Maps
-        </a>
-      </div>
-    </section>
-
-    <!-- ── PROGRAMME ── -->
-    <section class="prog-section" aria-label="Programme of events">
-
-      <!-- ═══ SPEAR — RIGHT ═══ -->
-      <div class="zd zd-r zd-cross-r" aria-hidden="true">
-        <svg focusable="false" aria-hidden="true" width="28" height="126" viewBox="0 0 28 126" xmlns="http://www.w3.org/2000/svg"><g transform="scale(0.8235294117647058 0.72)"><g stroke-linecap="round" stroke-linejoin="round"><path d="M17 49 L17 168" stroke="#432719" stroke-width="6"/><path d="M16 67 L16 165" stroke="#b78551" stroke-width="1.4"/><path d="M17 4 Q8 21 5 34 Q5 45 17 53 Q29 45 29 34 Q26 21 17 4Z" fill="#c5c8bd" stroke="#594a39" stroke-width="1.3"/><path d="M17 5 L17 51 L7 34Z" fill="#eeeadc"/><path d="M17 8 L17 49" stroke="#766b58"/><path d="M12 53 L22 53 L22 65 L12 65Z" fill="#513020"/><path d="M12 55 L22 57 M12 59 L22 61 M12 63 L22 65" stroke="#d6ab6c" stroke-width="1.6"/></g></g></svg>
-      </div>
-
-      <div class="prog-inner">
-        <h2 class="prog-heading section-title--dark">Programme ·</h2>
-        <ul class="prog-list" role="list">
-          <li class="prog-item"><span class="prog-time">13h00</span><span class="prog-event">Arrival &amp; Welcome<span class="prog-event-sub"> </span></span></li>
-          <li class="prog-item"><span class="prog-time">14h00</span><span class="prog-event">Ceremony<span class="prog-event-sub"> </span></span></li>
-          <li class="prog-item"><span class="prog-time">15h00</span><span class="prog-event">Reception &amp; Celebrations<span class="prog-event-sub"> </span></span></li>
-          <li class="prog-item"><span class="prog-time">Late</span><span class="prog-event">Dancing &amp; Festivities<span class="prog-event-sub"> </span></span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ── DRESS CODE ── -->
-    <section class="dress-section" aria-label="Dress code">
-
-      <!-- ═══ COW 3 — dress code bottom left — sandy cream ═══ -->
-      <div class="zd zd-l zd-bot" style="opacity:0.65;" aria-hidden="true">
-        <svg focusable="false" aria-hidden="true" width="110" height="88" viewBox="0 0 110 88" xmlns="http://www.w3.org/2000/svg"><g stroke="#44291c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M36 52 L34 78 L29 80 L28 54 M48 55 L46 79 L41 80 L40 55 M77 54 L80 78 L85 80 L85 51 M66 56 L68 78 L73 80 L74 53" fill="#79513a"/><path d="M88 34 Q101 33 98 54 L101 63" fill="none"/><path d="M98 60 Q105 63 101 70 Q95 66 98 60" fill="#44291c"/><path d="M26 31 Q37 22 65 26 Q88 25 91 40 L87 57 Q66 64 43 57 L30 52 L24 44Z" fill="#b88a62"/><path d="M45 27 Q40 37 50 42 Q65 43 59 27 M74 29 Q64 44 76 52 L87 49 L88 37Z" fill="#f4e6cc" stroke="none"/><path d="M32 32 L28 23 L18 24 L14 35 L10 45 Q11 52 21 51 L30 43Z" fill="#79513a"/><path d="M18 25 Q9 22 10 13 Q13 20 20 20 M25 24 Q31 19 28 10 Q25 18 23 20" fill="#e8d5b0"/><path d="M15 30 Q4 24 5 31 Q8 36 15 34 M28 29 Q36 23 35 30 L29 34" fill="#b88a62"/><path d="M10 43 Q17 39 24 43 L22 50 Q12 55 10 48Z" fill="#d0ad8b"/><circle cx="19" cy="34" r="1.8" fill="#24150f" stroke="none"/><path d="M13 46 L14 46 M20 46 L21 46 M29 79 L35 79 M41 79 L47 79 M68 79 L74 79 M80 79 L86 79" stroke="#24150f" stroke-width="3"/><path d="M60 59 Q65 67 71 60" fill="#d0ad8b"/></g></svg>
-      </div>
-
-      <p class="dress-eyebrow">  Dress Code </p>
-      <h2 class="dress-theme">African Opulence with Shades of brown</h2>
-      <p class="dress-sub">from warm cognac to deep espresso<br></p>
-      <div class="dress-swatches" aria-label="Colour palette">
-        <div class="swatch" style="background:#2C1810;" title="Deep Espresso"></div>
-        <div class="swatch" style="background:#7A3B1E;" title="Cognac"></div>
-        <div class="swatch" style="background:#C9924A;" title="Warm Gold"></div>
-        <div class="swatch" style="background:#D4956A;" title="Dusty Terracotta"></div>
-        <div class="swatch" style="background:#E8D5B0;" title="Sandy Beige"></div>
-      </div>
-    </section>
-
-    <!-- ── RSVP ── -->
-    <section class="rsvp-section" aria-label="RSVP">
-
-      <!-- ═══ SPEAR — LEFT ═══ -->
-      <div class="zd zd-l zd-mid" style="opacity:0.45;" aria-hidden="true">
-        <svg focusable="false" aria-hidden="true" width="28" height="136" viewBox="0 0 28 136" xmlns="http://www.w3.org/2000/svg"><g transform="scale(0.8235294117647058 0.7771428571428571)"><g stroke-linecap="round" stroke-linejoin="round"><path d="M17 49 L17 168" stroke="#432719" stroke-width="6"/><path d="M16 67 L16 165" stroke="#b78551" stroke-width="1.4"/><path d="M17 4 Q8 21 5 34 Q5 45 17 53 Q29 45 29 34 Q26 21 17 4Z" fill="#c5c8bd" stroke="#594a39" stroke-width="1.3"/><path d="M17 5 L17 51 L7 34Z" fill="#eeeadc"/><path d="M17 8 L17 49" stroke="#766b58"/><path d="M12 53 L22 53 L22 65 L12 65Z" fill="#513020"/><path d="M12 55 L22 57 M12 59 L22 61 M12 63 L22 65" stroke="#d6ab6c" stroke-width="1.6"/></g></g></svg>
-      </div>
-
-      <!-- ═══ COW 5 — RSVP bottom right — cognac, facing left ═══ -->
-      <div class="zd zd-r" style="bottom:4%;opacity:0.55;" aria-hidden="true">
-        <svg focusable="false" aria-hidden="true" width="95" height="76" viewBox="0 0 110 88" xmlns="http://www.w3.org/2000/svg"><g transform="translate(110 0) scale(-1 1)"><g stroke="#44291c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M36 52 L34 78 L29 80 L28 54 M48 55 L46 79 L41 80 L40 55 M77 54 L80 78 L85 80 L85 51 M66 56 L68 78 L73 80 L74 53" fill="#79513a"/><path d="M88 34 Q101 33 98 54 L101 63" fill="none"/><path d="M98 60 Q105 63 101 70 Q95 66 98 60" fill="#44291c"/><path d="M26 31 Q37 22 65 26 Q88 25 91 40 L87 57 Q66 64 43 57 L30 52 L24 44Z" fill="#b88a62"/><path d="M45 27 Q40 37 50 42 Q65 43 59 27 M74 29 Q64 44 76 52 L87 49 L88 37Z" fill="#f4e6cc" stroke="none"/><path d="M32 32 L28 23 L18 24 L14 35 L10 45 Q11 52 21 51 L30 43Z" fill="#79513a"/><path d="M18 25 Q9 22 10 13 Q13 20 20 20 M25 24 Q31 19 28 10 Q25 18 23 20" fill="#e8d5b0"/><path d="M15 30 Q4 24 5 31 Q8 36 15 34 M28 29 Q36 23 35 30 L29 34" fill="#b88a62"/><path d="M10 43 Q17 39 24 43 L22 50 Q12 55 10 48Z" fill="#d0ad8b"/><circle cx="19" cy="34" r="1.8" fill="#24150f" stroke="none"/><path d="M13 46 L14 46 M20 46 L21 46 M29 79 L35 79 M41 79 L47 79 M68 79 L74 79 M80 79 L86 79" stroke="#24150f" stroke-width="3"/><path d="M60 59 Q65 67 71 60" fill="#d0ad8b"/></g></g></svg>
-      </div>
-
-      <!-- ═══ SHIELD — RIGHT (flipped) ═══ -->
-      <div class="zd zd-r zd-mid-flipx" style="opacity:0.45;" aria-hidden="true">
-        <svg focusable="false" aria-hidden="true" width="62" height="114" viewBox="0 0 62 114" xmlns="http://www.w3.org/2000/svg"><g transform="scale(0.775 0.76)"><path d="M40 5 Q73 24 73 70 Q72 113 40 145 Q8 113 7 70 Q7 24 40 5Z" fill="#493025" stroke="#c9924a" stroke-width="1.7"/><path d="M40 12 Q16 29 14 66 Q13 110 40 136 Q65 107 66 65 Q63 31 40 12Z" fill="#d7c2a2"/><path d="M21 31 Q28 22 38 16 L33 48 L16 60 M49 29 L62 43 L64 68 L48 58Z M16 86 L34 78 L30 118 L22 105Z M49 87 L63 79 L57 109 L43 132Z" fill="#493025"/><path d="M40 7 L40 143" stroke="#a77340" stroke-width="3"/><g stroke="#f9efd9" stroke-width="3" stroke-linecap="round"><path d="M32 47 L48 47"/><path d="M32 55 L48 55"/><path d="M32 63 L48 63"/><path d="M32 71 L48 71"/><path d="M32 79 L48 79"/><path d="M32 87 L48 87"/><path d="M32 95 L48 95"/></g><path d="M40 15 L40 135" stroke="#392319" stroke-width="1"/></g></svg>
-      </div>
-
-      <div class="rsvp-inner">
-        <span class="rsvp-script">RSVP</span>
-        <p class="rsvp-sub">Kindly confirm your attendance<br></p>
-        <p class="rsvp-deadline">Please RSVP by 25 November 2026</p>
-        <a class="rsvp-btn-main"
-          href="https://docs.google.com/forms/d/e/1FAIpQLSeVYYeNVB7_uYBNBWE0YXr4gbIGU3xkZOGExJpjfLYOkcyWEQ/viewform?usp=publish-editor"
-          target="_blank" rel="noopener noreferrer"
-          aria-label="Open RSVP form">
-          Confirm Attendance
-        </a>
-      </div>
-    </section>
-
-    <!-- ── FOOTER ── -->
-    <footer class="footer" role="contentinfo">
-      <span class="footer-names">Themba &amp; Lisa</span>
-      <p class="footer-date">19 · 12 · 2026</p>
-      <div class="footer-divider" aria-hidden="true"></div>
-      <p class="footer-zulu">iLobola Lento</p>
-    </footer>
-
-  </div><!-- end #invitation -->
-
-  <script>
-    (function () {
-      'use strict';
-      var envelope = document.getElementById('envelope-screen');
-      var invitation = document.getElementById('invitation');
-      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      var opened = false;
-      var observer;
-      var motionObserver;
-      document.body.classList.add('invitation-closed');
-      invitation.inert = true;
-
-      function setupReveals() {
-        if (reducedMotion.matches || !('IntersectionObserver' in window)) return;
-        var targets = invitation.querySelectorAll('.families-inner, .story-card, .story-quote, .venue-inner, .prog-heading, .prog-item, .dress-eyebrow, .dress-theme, .dress-sub, .dress-swatches, .rsvp-inner');
-        observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.remove('reveal-pending');
-              entry.target.classList.add('reveal-ready');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: .08, rootMargin: '0px 0px -16px 0px' });
-        targets.forEach(function (target) {
-          target.classList.add('reveal-pending');
-          observer.observe(target);
-        });
-      }
-      function setupDecorativeMotion() {
-        if (reducedMotion.matches || !('IntersectionObserver' in window)) return;
-        motionObserver = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            entry.target.classList.toggle('motion-active', entry.isIntersecting);
-          });
-        }, { threshold: 0 });
-        invitation.querySelectorAll('section').forEach(function (section) {
-          section.classList.add('motion-enabled');
-          motionObserver.observe(section);
-        });
-      }
-      function openInvitation() {
-        if (opened) return;
-        opened = true;
-        invitation.style.display = 'block';
-        invitation.inert = false;
-        setupReveals();
-        setupDecorativeMotion();
-        window.scrollTo(0, 0);
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () { invitation.classList.add('visible'); });
-        });
-        envelope.classList.add('envelope-screen--opening');
-        var finished = false;
-        function finish() {
-          if (finished) return;
-          finished = true;
-          envelope.style.display = 'none';
-          envelope.setAttribute('aria-hidden', 'true');
-          envelope.removeAttribute('tabindex');
-          document.body.classList.remove('invitation-closed');
-          invitation.setAttribute('tabindex', '-1');
-          invitation.focus({ preventScroll: true });
-        }
-        envelope.addEventListener('animationend', function (event) {
-          if (event.target === envelope && event.animationName === 'invitationUnseal') finish();
-        });
-        window.setTimeout(finish, reducedMotion.matches ? 0 : 900);
-      }
-      envelope.addEventListener('click', openInvitation);
-      envelope.addEventListener('keydown', function (event) {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          openInvitation();
-        }
-      });
-      document.addEventListener('visibilitychange', function () {
-        document.body.classList.toggle('page-paused', document.hidden);
-      });
-      if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', function (event) {
-        if (event.matches && motionObserver) motionObserver.disconnect();
-        if (event.matches && observer) {
-          observer.disconnect();
-          invitation.querySelectorAll('.reveal-pending').forEach(function (target) { target.classList.remove('reveal-pending'); });
-        }
-      });
-    }());
+  var btn=document.getElementById('copy'),msg=document.getElementById('msg');
+  btn.addEventListener('click',function(){
+    var t=document.getElementById('acc').textContent;
+    function ok(){msg.textContent='Copied — thank you ♥'}
+    function fail(){msg.textContent='Press and hold the number to copy it'}
+    try{navigator.clipboard.writeText(t).then(ok,fail)}catch(e){fail()}
+  });
+}());
 </script>
-
 </body>
 </html>
